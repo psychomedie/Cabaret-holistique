@@ -1,0 +1,43 @@
+name: Deploy site to GitHub Pages
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://psychomedie.github.io/Cabaret-holistique/</loc></url>
+  <url><loc>https://psychomedie.github.io/Cabaret-holistique/equilibre-mental.html</loc></url>
+  <url><loc>https://psychomedie.github.io/Cabaret-holistique/vibe-croissance-360.html</loc></url>
+  <url><loc>https://psychomedie.github.io/Cabaret-holistique/psycho-medie-musique.html</loc></url>
+  <url><loc>https://psychomedie.github.io/Cabaret-holistique/privacy.html</loc></url>
+  <url><loc>https://psychomedie.github.io/Cabaret-holistique/conditions.html</loc></url>
+  <url><loc>https://psychomedie.github.io/Cabaret-holistique/participants.html</loc></url>
+  <url><loc>https://psychomedie.github.io/Cabaret-holistique/media.html</loc></url>
+</urlset>
+User-agent: *
+Allow: /
+Sitemap: https://psychomedie.github.io/Cabaret-holistique/sitemap.xml
